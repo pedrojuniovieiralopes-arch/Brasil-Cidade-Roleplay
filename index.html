@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brasil Cidade Roleplay</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#020a1a;color:#fff;height:100vh;overflow:hidden}
+.bg{position:fixed;inset:0;background:linear-gradient(180deg,#001a4a,#003399 40%,#020a1a);z-index:-1}
+.screen{display:none;height:100vh;padding:18px;flex-direction:column}
+.screen.active{display:flex}
+.card{background:rgba(2,15,40,.94);border:1px solid #2a5aaa;border-radius:18px;padding:18px;margin-top:16px}
+.btn{flex:1;padding:15px;border-radius:12px;border:none;font-weight:900;font-size:16px}
+.btn-blue{background:linear-gradient(90deg,#00aaff,#0044ff);color:#fff}
+.btn-dark{background:#0a1a3a;color:#fff;border:1px solid #2a5aaa}
+input{width:100%;padding:14px;border-radius:10px;border:1px solid #2a5aaa;background:#02122f;color:#fff;margin-top:8px}
+label{font-size:12px;color:#9ab6ff;margin-top:14px;display:block}
+.center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.logo{font-size:48px;font-weight:900;line-height:1}
+.logo span{color:#00aaff}
+.big-jogar{margin-top:28px;width:100%;padding:18px;background:linear-gradient(90deg,#00aaff,#0044ff);border:none;border-radius:14px;color:#fff;font-weight:900;font-size:20px}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+
+<div class="screen active" id="s-termos">
+<div class="card">
+<div style="color:#00aaff">BRASIL CIDADE ROLEPLAY</div>
+<h1>Termos de uso</h1>
+<p style="margin-top:8px;color:#9ab6ff;font-size:13px">Para continuar, aceite os termos.</p>
+<div style="display:flex;gap:12px;margin-top:16px">
+<button class="btn btn-dark">DISCORDO</button>
+<button class="btn btn-blue" onclick="show('s-home')">CONCORDO</button>
+</div>
+</div>
+</div>
+
+<div class="screen" id="s-home">
+<div class="center">
+<div style="letter-spacing:3px;color:#9ab6ff">BRASIL CIDADE</div>
+<div class="logo">BRASIL<br><span>ROLEPLAY</span></div>
+<p style="margin-top:12px;color:#9ab6ff">1157 jogadores online</p>
+<button class="big-jogar" onclick="show('s-id')">▶ JOGAR</button>
+</div>
+</div>
+
+<div class="screen" id="s-id">
+<div class="card">
+<h1>ID do Servidor</h1>
+<label>ID DO SERVIDOR</label>
+<input id="serverId" type="number" placeholder="Ex: 3">
+<label>SEU NICK</label>
+<input id="nick" placeholder="Ex: Pedro_Santos">
+<div style="display:flex;gap:12px;margin-top:16px">
+<button class="btn btn-dark" onclick="show('s-home')">VOLTAR</button>
+<button class="btn btn-blue" onclick="saveId()">SALVAR</button>
+</div>
+<p id="id-msg" style="color:#ffcc00;margin-top:10px"></p>
+</div>
+</div>
+
+<div class="screen" id="s-servers">
+<div class="card">
+<h1>SERVIDORES</h1>
+<div id="serverList"></div>
+<button class="btn btn-blue" style="width:100%;margin-top:12px" onclick="show('s-login')">ENTRAR</button>
+</div>
+</div>
+
+<div class="screen" id="s-login">
+<div class="card">
+<label>NOME DA CONTA</label>
+<input id="login-nick">
+<label>SENHA</label>
+<input type="password" placeholder="Sua senha">
+<button class="btn btn-blue" style="width:100%;margin-top:14px" onclick="alert('Voce entrou! Bom jogo!')">ENTRAR</button>
+</div>
+</div>
+
+<script>
+let servers=[{id:1,name:"Brasil Cidade #1",online:320},{id:2,name:"Brasil Cidade #2",online:285},{id:3,name:"Brasil Cidade #3",online:410},{id:4,name:"Brasil Cidade #4",online:142},{id:5,name:"Brasil Cidade #5",online:98}];
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');if(id==='s-servers'){document.getElementById('serverList').innerHTML=servers.map(s=>'<div style="padding:10px;border:1px solid #2a5aaa;border-radius:10px;margin:6px 0">'+s.name+' - '+s.online+' online</div>').join('')}}
+function saveId(){let id=parseInt(document.getElementById('serverId').value);if(!id||id<1||id>5){document.getElementById('id-msg').innerText='Digite ID 1 a 5';return}document.getElementById('login-nick').value=document.getElementById('nick').value;show('s-servers')}
+</script>
+</body>
+</html>
